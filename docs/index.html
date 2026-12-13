@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICHTHUS · 2026 A1 Challenge</title>
+
+  <meta name="description" content="숭실대학교 ICHTHUS 팀의 2026 A1 Challenge 프로젝트 페이지. 강화학습으로 학습한 End-to-End 자율주행 레이싱 정책과 대회 결과.">
+  <meta property="og:title" content="ICHTHUS · 2026 A1 Challenge">
+  <meta property="og:description" content="강화학습으로 학습한 End-to-End 자율주행 레이싱 정책 · 본선 10팀 중 최종 4위 · 상암 파이널 2위">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+  <style>
+    :root { color-scheme: light; }
+    html, body { background: #fff; }
+    body, .title, .subtitle, .content, .teaser, .publication-title, .publication-authors, .button {
+      font-family: 'Noto Sans KR', 'Noto Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    }
+    .content p, .content li { word-break: keep-all; }
+    .publication-title { font-weight: 700; letter-spacing: -0.01em; }
+    .publication-subtitle { color: #363636; margin-top: .4rem; word-break: keep-all; }
+    .publication-team { margin-top: 1rem; color: #4a4a4a; }
+    .publication-venue-line { color: #6b7280; margin-top: .25rem; word-break: keep-all; }
+    .result-line { margin-top: 1rem; display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+    .result-chip { border: 1.5px solid #e11d48; color: #be123c; border-radius: 999px; padding: .25rem .9rem; font-weight: 700; font-size: .95rem; }
+    .link-block .button svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+    .link-block .button .icon { margin-right: .35em !important; }
+    .teaser video { width: 100%; border-radius: 10px; display: block; background: #0b0f17; }
+    .teaser .subtitle { margin-top: 1rem; word-break: keep-all; }
+    .fig { margin: 1.5rem 0 2rem; }
+    .fig a { display: block; }
+    .fig svg, .fig img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .fig .bordered { border: 1px solid #e5e7eb; }
+    .fig figcaption { color: #6b7280; font-size: .92rem; margin-top: .6rem; text-align: left; word-break: keep-all; }
+    .clip video { width: 100%; border-radius: 8px; display: block; background: #0b0f17; }
+    .clip p { font-size: .95rem; margin-top: .5rem; word-break: keep-all; }
+    .clip p a { white-space: nowrap; }
+    .kv { width: 100%; }
+    .kv th { white-space: nowrap; width: 9.5em; color: #363636; }
+    .kv td, .kv th { word-break: keep-all; vertical-align: top; }
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0 0; }
+    .stat { border-top: 3px solid #0f172a; padding-top: .6rem; text-align: left; }
+    .stat b { display: block; font-size: 1.5rem; line-height: 1.2; color: #0f172a; }
+    .stat span { color: #6b7280; font-size: .92rem; word-break: keep-all; }
+    .lesson { text-align: left; }
+    .lesson h3 { font-size: 1.1rem; margin-bottom: .3rem !important; }
+    .tap-hint { display: none; }
+    .todo { background: #fef3c7; color: #92400e; padding: .1rem .4rem; border-radius: 4px; }
+    pre.tree { background: #f8fafc; color: #1f2937; font-size: .85rem; text-align: left; }
+    .footer { padding: 3rem 1.5rem 4rem; }
+    .footer .content p { font-size: .92rem; word-break: keep-all; }
+    @media (max-width: 768px) {
+      .publication-title { font-size: 2rem !important; }
+      .kv th { width: 6.5em; white-space: normal; }
+      .tap-hint { display: inline; }
+      .has-text-justified { text-align: left !important; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">ICHTHUS · 2026 A1 Challenge</h1>
+          <div class="is-size-4 publication-subtitle">강화학습으로 학습한 End-to-End 자율주행 레이싱 정책</div>
+          <div class="is-size-5 publication-team">숭실대학교 익서스(ICHTHUS)</div>
+          <div class="is-size-6 publication-venue-line">제8회 국무총리배 자율주행 경진대회 · 2026 A1 Challenge 본선 · 2026년 5월 28일</div>
+          <div class="result-line">
+            <span class="result-chip">본선 10팀 중 최종 4위</span>
+            <span class="result-chip">상암 파이널 2위</span>
+          </div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://github.com/ichthus-2026/a1-challenge-2026" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span>
+                  <span>코드</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://www.youtube.com/watch?v=UlmeBVVIf6E" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.5 3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5zM9.7 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg></span>
+                  <span>대회 중계</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://www.youtube.com/watch?v=TwbUydiuSCU" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.5 3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.5 31 31 0 0 0-.4-4.5zM9.7 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg></span>
+                  <span>용인 주행 영상</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" autoplay muted loop playsinline preload="auto" poster="./static/images/poster_hero_montage.jpg">
+        <source src="./static/videos/hero_montage.mp4" type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered">
+        상암 파이널 — 3번 그리드에서 출발해 2위로 들어왔다.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">요약</h2>
+        <div class="content has-text-justified">
+          <p>
+            2026 A1 Challenge는 MORAI 시뮬레이터에서 열린 End-to-End(E2E) 자율주행 레이싱 대회다.
+            센서 입력부터 제어 출력까지가 하나의 신경망으로 이어져야 하고, 주최 측이 제출 코드를 미리 검증한다.
+          </p>
+          <p>
+            우리는 GT Sophy의 분포형 강화학습(QR-SAC)을 우리 제어 주기(30 Hz)에 맞게 다시 보정해
+            용인 트랙의 상태 기반 정책을 학습했다. 상암 트랙에서는 상대차를 카메라로만 인지하는 비전 정책을
+            모방학습과 비대칭 강화학습으로 만들었다. 보상에는 속도나 랩타임 항이 없다.
+            진행 거리와 안전 신호만으로 레이싱 주행을 익혔다.
+          </p>
+          <p>
+            본선 10팀 중 최종 4위를 했고, 상암 파이널에서는 3번 그리드에서 출발해 2위로 들어왔다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="competition">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">대회 소개</h2>
+    <figure class="fig">
+      <img class="bordered" src="./static/images/official_tracks.jpg" alt="대회 공식 소개 화면: MORAI 시뮬레이터 기반, E2E 자율주행, 토탈 타임 레이스, 용인 그랑프리 3.45 km와 상암 그랑프리 3.10 km 트랙" loading="lazy">
+      <figcaption>대회 공식 소개 화면 (중계 화면 캡처). 1차 용인 그랑프리 3.45 km, 2차 상암 그랑프리 3.10 km.</figcaption>
+    </figure>
+    <div class="content">
+      <table class="table kv is-fullwidth">
+        <tbody>
+          <tr><th>시뮬레이터</th><td>MORAI SIM. 실제 서킷과 도심 도로를 옮긴 가상 환경</td></tr>
+          <tr><th>E2E 규정</th><td>센서 입력부터 제어 출력까지 하나의 연산 그래프여야 한다. 소스코드를 미리 제출해 검증받는다</td></tr>
+          <tr><th>전략 모델</th><td>같은 E2E 구조 안에서 최대 3개. 피트에서 모델은 바꿀 수 있지만 코드는 고칠 수 없다</td></tr>
+          <tr><th>1차 · 용인</th><td>1대 1 레이스. 10분 안에 6랩, 스탠딩 스타트</td></tr>
+          <tr><th>2차 · 상암</th><td>1라운드는 10대가 동시에 8랩. 상위 5팀이 파이널에 진출</td></tr>
+          <tr><th>순위</th><td>경기 순위별 점수(25 · 18 · 15 …)를 합산하고, 최고 랩에 1점을 더한다</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Model Architecture</h2>
+    <div class="content has-text-justified">
+      <p>
+        Both policies are a single neural network from observation to control: no path planner,
+        no rule-based controller and no output filter. Each policy outputs two continuous actions,
+        a steering delta and a combined throttle/brake value. Because the policy changes the steering
+        instead of setting an angle, sudden steering is ruled out by the action space itself.
+      </p>
+    </div>
+    <figure class="fig">
+      <a href="./static/images/png/fig1_yongin_state_policy.png" title="Open full size"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" role="img" aria-labelledby="f1title f1desc">
+  <title id="f1title">Yongin Grand Prix state-based E2E policy architecture</title>
+  <desc id="f1desc">A 943-d observation made of vehicle state (23), track-relative features (11), a 5-rail lookahead (900) and an opponent slot (9) is encoded by an ego encoder and an opponent encoder into 1024-d each and concatenated. A GRU with 256 units adds history context, and an MLP of 4 layers by 2048 outputs a steering delta and a throttle/brake value. Eight simulator-only wheel-sensor dimensions go only to the training critic.</desc>
+  <defs>
+    <marker id="f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <marker id="f1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+    <style>
+      .f1 text{font-family:'Noto Sans','Noto Sans KR','Helvetica Neue',Arial,sans-serif}
+      .f1 .title{font-size:22px;font-weight:700;fill:#0F172A}
+      .f1 .sub{font-size:14px;fill:#64748B}
+      .f1 .lab{font-size:13px;font-weight:700;fill:#475569}
+      .f1 .bt{font-size:16px;font-weight:700;fill:#0F172A}
+      .f1 .bs{font-size:13px;fill:#334155}
+      .f1 .mute{font-size:13px;fill:#64748B}
+      .f1 .gt{font-size:16px;font-weight:700;fill:#475569}
+      .f1 .ln{fill:none;stroke:#475569;stroke-width:2}
+      .f1 .lg{fill:none;stroke:#94A3B8;stroke-width:2;stroke-dasharray:6 5}
+    </style>
+  </defs>
+  <g class="f1">
+    <rect width="1200" height="690" fill="#FFFFFF"/>
+    <text class="title" x="40" y="46">Yongin Grand Prix · State-based E2E Policy</text>
+    <text class="sub" x="40" y="72">QR-SAC (GT Sophy reproduction) · one network from observation to control · no planner, no rule-based controller, no output filter</text>
+
+    <!-- inputs -->
+    <text class="lab" x="40" y="108">INPUT · actor observation, 943-d</text>
+    <rect x="40" y="118" width="280" height="80" rx="10" fill="#EAF2FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="bt" x="56" y="145">Vehicle state · 23</text>
+    <text class="bs" x="56" y="168">velocity · accel. · ang. rate · body slip</text>
+    <text class="bs" x="56" y="187">tire loads (from accel.) · steering history</text>
+
+    <rect x="40" y="208" width="280" height="80" rx="10" fill="#EAF2FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="bt" x="56" y="235">Track-relative · 11</text>
+    <text class="bs" x="56" y="258">offset · heading error · edge distances</text>
+    <text class="bs" x="56" y="277">progress · off-track / wall-contact flags</text>
+
+    <rect x="40" y="298" width="280" height="80" rx="10" fill="#EAF2FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="bt" x="56" y="325">Track lookahead · 900</text>
+    <text class="bs" x="56" y="348">60 points × 5 rails × 3D</text>
+    <text class="bs" x="56" y="367">spacing scales with speed</text>
+    <g stroke-width="1.6" fill="none">
+      <path d="M244,372 L270,306" stroke="#94A3B8" stroke-dasharray="3 3"/>
+      <path d="M258,372 L276,306" stroke="#3B82F6"/>
+      <path d="M273,372 L282,306" stroke="#3B82F6" stroke-dasharray="4 3"/>
+      <path d="M288,372 L288,306" stroke="#3B82F6"/>
+      <path d="M304,372 L294,306" stroke="#94A3B8" stroke-dasharray="3 3"/>
+    </g>
+    <g fill="#1D4ED8">
+      <circle cx="273" cy="372" r="2.2"/><circle cx="276.4" cy="347" r="2"/><circle cx="279.2" cy="325" r="1.8"/><circle cx="281.4" cy="310" r="1.6"/>
+      <circle cx="258" cy="372" r="2"/><circle cx="264.8" cy="347" r="1.8"/><circle cx="270.6" cy="325" r="1.6"/>
+      <circle cx="288" cy="372" r="2"/><circle cx="288" cy="347" r="1.8"/><circle cx="288" cy="325" r="1.6"/>
+    </g>
+
+    <rect x="40" y="388" width="280" height="80" rx="10" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.5"/>
+    <text class="bt" x="56" y="415">Opponent slot · 9</text>
+    <text class="bs" x="56" y="438">gap · relative speed · TTC · yaw</text>
+    <text class="bs" x="56" y="457">filled by a virtual opponent (ghost)</text>
+
+    <!-- inputs to encoders -->
+    <path class="ln" d="M320,158 H334 M320,248 H334 M320,338 H334 M334,158 V338"/>
+    <path class="ln" d="M334,253 H364" marker-end="url(#f1a)"/>
+    <path class="ln" d="M320,428 H364" marker-end="url(#f1a)"/>
+
+    <!-- actor -->
+    <rect x="350" y="96" width="552" height="394" rx="14" fill="#FAF5FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="370" y="126">Actor (policy) · 20.4M parameters</text>
+    <text class="mute" x="370" y="148">the only network used in the race · decides at 30 Hz</text>
+
+    <rect x="368" y="208" width="160" height="90" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="448" y="246" text-anchor="middle">Ego encoder</text>
+    <text class="bs" x="448" y="270" text-anchor="middle">934 → 1024</text>
+
+    <rect x="368" y="390" width="160" height="76" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="448" y="423" text-anchor="middle" style="font-size:15px">Opponent encoder</text>
+    <text class="bs" x="448" y="447" text-anchor="middle">9 → 256 → 1024</text>
+
+    <!-- concat -->
+    <path class="ln" d="M528,253 H562 V323" marker-end="url(#f1a)"/>
+    <path class="ln" d="M528,428 H562 V357" marker-end="url(#f1a)"/>
+    <circle cx="562" cy="340" r="15" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+    <path d="M555,340 H569 M562,333 V347" stroke="#475569" stroke-width="2"/>
+
+    <path class="ln" d="M577,340 H754" marker-end="url(#f1a)"/>
+    <text class="mute" x="588" y="330">current features 2048</text>
+    <path class="ln" d="M656,340 V388" marker-end="url(#f1a)"/>
+    <rect x="596" y="392" width="120" height="74" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="656" y="424" text-anchor="middle">GRU 256</text>
+    <text class="bs" x="656" y="447" text-anchor="middle">history context</text>
+    <path class="ln" d="M716,429 H754" marker-end="url(#f1a)"/>
+
+    <rect x="758" y="226" width="128" height="240" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="822" y="306" text-anchor="middle">MLP</text>
+    <text class="bt" x="822" y="330" text-anchor="middle">4 × 2048</text>
+    <text class="bs" x="822" y="354" text-anchor="middle">dropout 0.1</text>
+    <path d="M776,376 H868" stroke="#C4B5FD" stroke-width="1"/>
+    <text class="bs" x="822" y="400" text-anchor="middle">tanh-Gaussian</text>
+    <text class="bs" x="822" y="420" text-anchor="middle">head</text>
+
+    <!-- outputs -->
+    <path class="ln" d="M886,340 H908 V232 H926" marker-end="url(#f1a)"/>
+    <path class="ln" d="M908,340 V384 H926" marker-end="url(#f1a)"/>
+    <text class="lab" x="930" y="108">OUTPUT · 2 continuous actions</text>
+    <rect x="930" y="172" width="230" height="120" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+    <text class="bt" x="946" y="202">a0 → steering delta</text>
+    <text class="bs" x="946" y="230">steer = prev. steer + 0.04 · a0</text>
+    <text class="bs" x="946" y="252">rate-limited by design</text>
+    <rect x="930" y="324" width="230" height="120" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+    <text class="bt" x="946" y="354">a1 → throttle / brake</text>
+    <text class="bs" x="946" y="382">a1 ≥ 0 → throttle (min 0.15)</text>
+    <text class="bs" x="946" y="404">a1 &lt; 0 → brake</text>
+    <text class="bs" x="946" y="426">no speed limit</text>
+
+    <!-- training only -->
+    <rect x="40" y="522" width="280" height="96" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text class="gt" x="56" y="551">Privileged · training only</text>
+    <text class="bs" x="56" y="575">per-wheel slip angle &amp; ratio · 8-d</text>
+    <text class="bs" x="56" y="596">from simulator wheel sensors only</text>
+    <path class="lg" d="M320,570 H346" marker-end="url(#f1g)"/>
+    <rect x="350" y="522" width="552" height="96" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text class="gt" x="370" y="551">Critic (value) · 40.9M · training only</text>
+    <text class="bs" x="370" y="575">input 951 = actor input 943 + privileged 8</text>
+    <text class="bs" x="370" y="596">twin quantile critic (2 Q-nets × 32 quantiles) · GRU · LayerNorm</text>
+    <path class="lg" d="M800,520 V494" marker-end="url(#f1g)"/>
+    <text class="mute" x="812" y="512">distributional value → policy update</text>
+
+    <text class="mute" x="40" y="652">※ In the race the only input is the ego vehicle state (VehicleInfo); track features are computed from a built-in map.</text>
+    <text class="mute" x="40" y="674">※ Signals only a simulator can provide go to the critic alone. The race runs the actor only.</text>
+  </g>
+</svg></a>
+      <figcaption><span class="tap-hint">Tap a figure to enlarge it. </span><b>Figure 1.</b> Yongin state-based policy. It drives from the vehicle state and a lookahead computed from a built-in track map. Signals a real car cannot provide, such as the simulator's wheel sensors, go only to the critic used in training.</figcaption>
+    </figure>
+    <figure class="fig">
+      <a href="./static/images/png/fig2_sangam_vision_policy.png" title="Open full size"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="f2title f2desc">
+  <title id="f2title">Sangam vision-based E2E policy architecture (final submission)</title>
+  <desc id="f2desc">The front camera image goes through a frozen DINOv3 ViT-S/16. A region-token localizer turns per-patch opponent logits into a heatmap and pools an opponent token of 384 dimensions. Together with the CLS token this gives a 768-d visual feature, adapted to 512-d, while the 574-d ego state and track map are encoded to 128-d. The two are fused, passed through a GRU with 512 units and an MLP of 4 layers by 2048, and output a steering delta and a throttle/brake value. Opponent positions or speeds are never given as numbers.</desc>
+  <defs>
+    <marker id="f2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <clipPath id="f2cam"><rect x="40" y="132" width="230" height="140" rx="10"/></clipPath>
+    <style>
+      .f2 text{font-family:'Noto Sans','Noto Sans KR','Helvetica Neue',Arial,sans-serif}
+      .f2 .title{font-size:22px;font-weight:700;fill:#0F172A}
+      .f2 .sub{font-size:14px;fill:#64748B}
+      .f2 .lab{font-size:13px;font-weight:700;fill:#475569}
+      .f2 .bt{font-size:16px;font-weight:700;fill:#0F172A}
+      .f2 .bs{font-size:13px;fill:#334155}
+      .f2 .bm{font-size:14px;fill:#334155}
+      .f2 .mute{font-size:13px;fill:#64748B}
+      .f2 .ln{fill:none;stroke:#475569;stroke-width:2}
+    </style>
+  </defs>
+  <g class="f2">
+    <rect width="1200" height="720" fill="#FFFFFF"/>
+    <text class="title" x="40" y="46">Sangam · Vision-based E2E Policy (final submission)</text>
+    <text class="sub" x="40" y="72">Opponents are perceived through the camera only — no opponent positions or speeds are given as input</text>
+
+    <text class="lab" x="40" y="104">① PERCEPTION · visual features (fixed during RL)</text>
+
+    <g clip-path="url(#f2cam)">
+      <rect x="40" y="132" width="230" height="70" fill="#DBEAFE"/>
+      <rect x="40" y="202" width="230" height="70" fill="#CBD5E1"/>
+      <path d="M86,272 L146,202 L164,202 L224,272 Z" fill="#64748B"/>
+      <path d="M155,206 V214 M155,224 V236 M155,248 V266" stroke="#F8FAFC" stroke-width="2"/>
+      <path d="M40,236 L140,202 M270,236 L170,202" stroke="#475569" stroke-width="2.5"/>
+      <rect x="140" y="214" width="30" height="20" rx="5" fill="#1E293B"/>
+      <rect x="136" y="228" width="7" height="9" rx="2" fill="#0F172A"/>
+      <rect x="167" y="228" width="7" height="9" rx="2" fill="#0F172A"/>
+      <rect x="132" y="210" width="23" height="23.33" fill="#F97316" fill-opacity="0.35"/>
+      <rect x="155" y="210" width="23" height="23.33" fill="#F97316" fill-opacity="0.35"/>
+      <rect x="132" y="233.33" width="23" height="23.33" fill="#F97316" fill-opacity="0.55"/>
+      <rect x="155" y="233.33" width="23" height="23.33" fill="#F97316" fill-opacity="0.55"/>
+      <rect x="109" y="233.33" width="23" height="23.33" fill="#F97316" fill-opacity="0.18"/>
+      <rect x="178" y="233.33" width="23" height="23.33" fill="#F97316" fill-opacity="0.18"/>
+      <g stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1">
+        <path d="M63,132 V272 M86,132 V272 M109,132 V272 M132,132 V272 M155,132 V272 M178,132 V272 M201,132 V272 M224,132 V272 M247,132 V272"/>
+        <path d="M40,155.33 H270 M40,178.67 H270 M40,202 H270 M40,225.33 H270 M40,248.67 H270"/>
+      </g>
+    </g>
+    <rect x="40" y="132" width="230" height="140" rx="10" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="mute" x="155" y="294" text-anchor="middle">front camera · patch heatmap (illustration)</text>
+
+    <path class="ln" d="M270,202 H296" marker-end="url(#f2a)"/>
+
+    <rect x="300" y="152" width="160" height="104" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+    <text class="bt" x="380" y="196" text-anchor="middle">DINOv3</text>
+    <text class="bs" x="380" y="220" text-anchor="middle">ViT-S/16</text>
+    <rect x="350" y="230" width="60" height="20" rx="10" fill="#E2E8F0"/>
+    <text class="bs" x="380" y="245" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#475569">frozen</text>
+
+    <path class="ln" d="M460,204 H496" marker-end="url(#f2a)"/>
+
+    <rect x="500" y="130" width="360" height="152" rx="12" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.5"/>
+    <text class="bt" x="518" y="158">Region-token localizer</text>
+    <text class="bm" x="518" y="186">per-patch opponent logits → heatmap</text>
+    <text class="bm" x="518" y="210">top-k patch mean → opponent presence</text>
+    <text class="bm" x="518" y="234">heatmap-weighted pooling → opponent token 384</text>
+    <text class="mute" x="518" y="266">labels generated from geometry · 0 manual labels</text>
+
+    <path class="ln" d="M860,204 H896" marker-end="url(#f2a)"/>
+
+    <path class="ln" d="M380,152 V116 H1030 V148" marker-end="url(#f2a)"/>
+    <text class="mute" x="626" y="110">CLS token 384 (whole scene)</text>
+
+    <rect x="900" y="152" width="260" height="104" rx="10" fill="#EAF2FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="bt" x="1030" y="194" text-anchor="middle">Visual feature · 768</text>
+    <text class="bs" x="1030" y="220" text-anchor="middle">CLS 384 + opponent token 384</text>
+
+    <path class="ln" d="M1030,256 V318 H470 V388" marker-end="url(#f2a)"/>
+
+    <rect x="40" y="340" width="1120" height="296" rx="14" fill="#FAF5FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="lab" x="60" y="368" style="fill:#6D28D9">② POLICY (actor) · 16.3M trainable parameters · the only network used in the race</text>
+
+    <rect x="60" y="470" width="250" height="132" rx="10" fill="#EAF2FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="bt" x="76" y="498" style="font-size:15px">Ego state + track map · 574</text>
+    <text class="bs" x="76" y="523">vehicle 23 · track-relative 11</text>
+    <text class="bs" x="76" y="544">lookahead 540 (60 pts × 3 rails × 3D)</text>
+    <text class="bs" x="76" y="580" style="font-weight:700;fill:#0E7490">no opponent numbers</text>
+
+    <path class="ln" d="M310,536 H336" marker-end="url(#f2a)"/>
+
+    <rect x="340" y="392" width="160" height="72" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="420" y="422" text-anchor="middle">Visual adapter</text>
+    <text class="bs" x="420" y="446" text-anchor="middle">LayerNorm · 768 → 512</text>
+
+    <rect x="340" y="500" width="160" height="72" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="420" y="530" text-anchor="middle">Ego encoder</text>
+    <text class="bs" x="420" y="554" text-anchor="middle">574 → 128</text>
+
+    <path class="ln" d="M500,428 H518 V466 H536" marker-end="url(#f2a)"/>
+    <path class="ln" d="M500,536 H518 V498 H536" marker-end="url(#f2a)"/>
+
+    <rect x="540" y="438" width="120" height="88" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="600" y="475" text-anchor="middle">Fusion</text>
+    <text class="bs" x="600" y="499" text-anchor="middle">640 → 512</text>
+
+    <path class="ln" d="M660,482 H696" marker-end="url(#f2a)"/>
+    <rect x="700" y="438" width="120" height="88" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="760" y="475" text-anchor="middle">GRU 512</text>
+    <text class="bs" x="760" y="499" text-anchor="middle">temporal context</text>
+
+    <path class="ln" d="M820,482 H856" marker-end="url(#f2a)"/>
+    <rect x="860" y="438" width="140" height="88" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="930" y="475" text-anchor="middle">MLP 4 × 2048</text>
+    <text class="bs" x="930" y="499" text-anchor="middle">tanh-Gaussian</text>
+
+    <path class="ln" d="M1000,482 H1014 V438 H1026" marker-end="url(#f2a)"/>
+    <path class="ln" d="M1014,482 V526 H1026" marker-end="url(#f2a)"/>
+    <rect x="1030" y="410" width="114" height="56" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+    <text class="bt" x="1087" y="434" text-anchor="middle">a0</text>
+    <text class="bs" x="1087" y="455" text-anchor="middle">steering delta</text>
+    <rect x="1030" y="498" width="114" height="56" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+    <text class="bt" x="1087" y="522" text-anchor="middle">a1</text>
+    <text class="bs" x="1087" y="543" text-anchor="middle">throttle / brake</text>
+
+    <text class="mute" x="540" y="590">Same action space as the Yongin policy (steering delta × 0.04, one throttle/brake axis)</text>
+
+    <text class="mute" x="40" y="672">※ Deployment: the policy runs at 20 Hz; steering is linearly interpolated and sent to the simulator at 60 Hz.</text>
+    <text class="mute" x="40" y="694">※ In training, the critic sees the full privileged state, including opponent positions and speeds. The race runs the actor only.</text>
+  </g>
+</svg></a>
+      <figcaption><span class="tap-hint">Tap a figure to enlarge it. </span><b>Figure 2.</b> Sangam vision policy (final submission). On a frozen DINOv3 backbone, a region-token localizer finds the opponent as a patch heatmap and pools it into an opponent token, which is combined with the ego state; a GRU then adds temporal context. Opponent positions and speeds are never given as input.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="training">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Training</h2>
+    <figure class="fig">
+      <a href="./static/images/png/fig3_training_pipeline.png" title="Open full size"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="f3title f3desc">
+  <title id="f3title">Training pipeline</title>
+  <desc id="f3desc">Yongin: pure reinforcement learning with QR-SAC on parallel simulators, with virtual opponents for 1-vs-1 racing. Sangam: a privileged state policy drives to collect camera and state logs, a region-token encoder and residual imitation learning initialize the vision policy, and asymmetric reinforcement learning finishes it, with the actor seeing only the camera and ego state and the critic seeing the full privileged state. Neither track uses a speed or lap-time reward.</desc>
+  <defs>
+    <marker id="f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .f3 text{font-family:'Noto Sans','Noto Sans KR','Helvetica Neue',Arial,sans-serif}
+      .f3 .title{font-size:22px;font-weight:700;fill:#0F172A}
+      .f3 .sub{font-size:14px;fill:#64748B}
+      .f3 .bt{font-size:16px;font-weight:700;fill:#0F172A}
+      .f3 .bm{font-size:14px;fill:#334155}
+      .f3 .bs{font-size:13px;fill:#334155}
+      .f3 .mute{font-size:13px;fill:#64748B}
+      .f3 .tag{font-size:18px;font-weight:700;fill:#0F172A}
+      .f3 .ln{fill:none;stroke:#475569;stroke-width:2}
+    </style>
+  </defs>
+  <g class="f3">
+    <rect width="1200" height="650" fill="#FFFFFF"/>
+    <text class="title" x="40" y="46">Training Pipeline</text>
+    <text class="sub" x="40" y="72">QR-SAC reinforcement learning on both tracks · the Sangam vision policy is first initialized by imitation</text>
+
+    <!-- Yongin -->
+    <rect x="40" y="112" width="150" height="76" rx="12" fill="#F1F5F9"/>
+    <text class="tag" x="115" y="146" text-anchor="middle">Yongin</text>
+    <text class="mute" x="115" y="170" text-anchor="middle">state · 1 vs 1</text>
+    <rect x="220" y="104" width="640" height="92" rx="12" fill="#FAF5FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="240" y="134">Online RL · QR-SAC (no imitation)</text>
+    <text class="bm" x="240" y="160">virtual opponents (ghosts) teach 1-vs-1 passing and defending</text>
+    <text class="bs" x="240" y="182">actor: inputs a real car can provide · critic: + simulator wheel sensors</text>
+    <path class="ln" d="M860,150 H896" marker-end="url(#f3a)"/>
+    <rect x="900" y="112" width="260" height="76" rx="12" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+    <text class="bt" x="1030" y="144" text-anchor="middle">Submission · state policy</text>
+    <text class="bs" x="1030" y="168" text-anchor="middle">GRU + MLP · Figure 1</text>
+
+    <!-- Sangam -->
+    <rect x="40" y="292" width="150" height="76" rx="12" fill="#F1F5F9"/>
+    <text class="tag" x="115" y="326" text-anchor="middle">Sangam</text>
+    <text class="mute" x="115" y="350" text-anchor="middle">vision · multi-car</text>
+
+    <rect x="220" y="236" width="230" height="188" rx="12" fill="#EAF2FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="bt" x="238" y="266">A · Teacher data</text>
+    <text class="bm" x="238" y="296">privileged state policy</text>
+    <text class="bs" x="238" y="318">sees true opponent positions</text>
+    <text class="bm" x="238" y="356">camera + state logs</text>
+    <text class="bt" x="238" y="384" style="fill:#1D4ED8">≈ 3M frames</text>
+
+    <path class="ln" d="M450,330 H476" marker-end="url(#f3a)"/>
+
+    <rect x="480" y="236" width="320" height="188" rx="12" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.5"/>
+    <text class="bt" x="498" y="266">B · Offline imitation (BC)</text>
+    <text class="bm" x="498" y="296">① region-token encoder pretraining</text>
+    <text class="bs" x="518" y="316">auto-labels from geometry · 0 manual</text>
+    <text class="bm" x="498" y="346">② residual BC</text>
+    <text class="bs" x="518" y="366">target = teacher − no-opponent action</text>
+    <text class="bm" x="498" y="396">③ temporal residual BC</text>
+    <text class="bs" x="518" y="414">9-step Transformer · horizons 0/1/2/4/8</text>
+
+    <path class="ln" d="M800,330 H826" marker-end="url(#f3a)"/>
+
+    <rect x="830" y="236" width="330" height="188" rx="12" fill="#FAF5FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="848" y="266">C · Online asymmetric RL</text>
+    <text class="bm" x="848" y="296">actor: camera + ego state only</text>
+    <text class="bm" x="848" y="322">critic: full privileged state</text>
+    <text class="bs" x="868" y="342">warm-started from the teacher critic</text>
+    <text class="bm" x="848" y="372">32 instances, 0–3 opponents mixed</text>
+    <text class="bs" x="848" y="404">starts as frozen solo + gated residual</text>
+
+    <path class="ln" d="M995,424 V450" marker-end="url(#f3a)"/>
+    <text class="mute" x="1007" y="442">switched once stable</text>
+    <rect x="830" y="454" width="330" height="70" rx="12" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+    <text class="bt" x="995" y="483" text-anchor="middle">Submission · direct recurrent actor</text>
+    <text class="bs" x="995" y="506" text-anchor="middle">region tokens + GRU, no residual · Figure 2</text>
+
+    <!-- shared -->
+    <rect x="40" y="552" width="1120" height="78" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text class="bt" x="60" y="582">Shared reward</text>
+    <text class="bs" x="60" y="606">progress + passing bonus − off-track, tire slip, collision, steering jitter</text>
+    <text class="bs" x="60" y="624" style="font-weight:700;fill:#B45309">no speed reward · no lap-time reward</text>
+    <path d="M610,566 V616" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text class="bt" x="630" y="582">30 Hz recalibration</text>
+    <text class="bs" x="630" y="606">γ 0.9965 · n-step 21</text>
+    <text class="bs" x="630" y="624">steering scale 0.04</text>
+    <path d="M840,566 V616" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text class="bt" x="860" y="582">Infrastructure</text>
+    <text class="bs" x="860" y="606">up to 84 parallel simulators</text>
+    <text class="bs" x="860" y="624">24/7 unattended · auto-recovery</text>
+  </g>
+</svg></a>
+      <figcaption><span class="tap-hint">Tap a figure to enlarge it. </span><b>Figure 3.</b> Training pipeline.</figcaption>
+    </figure>
+    <div class="content">
+      <ul>
+        <li><b>30 Hz time-scale recalibration.</b> Moving GT Sophy's 10 Hz settings to our 30 Hz control loop, we recomputed the discount factor (0.99 → 0.9965), the n-step return (7 → 21) and the steering scale (0.12 → 0.04), restoring a 9.6 s effective horizon. This recalibration gave the largest single gain.</li>
+        <li><b>Asymmetric actor-critic.</b> Signals a real car cannot provide (wheel sensors, true opponent positions) go only to the critic. The actor, the only network used in the race, sees deployable inputs alone.</li>
+        <li><b>No speed or lap-time reward.</b> The reward has course progress, a passing/defending bonus, and penalties for leaving the track, tire slip and collisions. Racing skills such as late apexes and trail braking came from this reward alone.</li>
+        <li><b>Infrastructure.</b> Four to six Windows simulator servers ran up to 84 environments around the clock. A simulator memory leak was handled by periodically restarting only the simulators while the learner, replay buffer and optimizer state stayed alive.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">결과</h2>
+    <div class="content">
+      <table class="table kv is-fullwidth">
+        <tbody>
+          <tr><th>최종 순위</th><td><b>본선 10팀 중 4위</b></td></tr>
+          <tr><th>상암 1라운드</th><td>10대 동시 출발. 1랩 7위에서 2랩 4위로 올라섰고, 상위 5팀 파이널에 진출했다</td></tr>
+          <tr><th>상암 파이널</th><td>3번 그리드에서 출발해 <b>2위로 피니시</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="fig">
+      <img class="bordered" src="./static/images/final_standings.png" alt="상암 파이널 순위표: 1위 06 A.I.M, 2위 03 ICHTHUS, 둘 다 FINISH" style="max-width:560px;margin:0 auto;">
+      <figcaption style="text-align:center;">상암 파이널 순위표 (중계 5:26:04). 03 ICHTHUS가 우리 팀이다.</figcaption>
+    </figure>
+    <div class="columns is-multiline">
+      <div class="column is-half clip">
+        <video controls muted playsinline preload="none" poster="./static/images/poster_clip_final_finish.jpg"><source src="./static/videos/clip_final_finish.mp4" type="video/mp4"></video>
+        <p><b>상암 파이널</b> · 마지막 랩과 2위 피니시 · <a href="https://www.youtube.com/watch?v=UlmeBVVIf6E&amp;t=19492s">중계 5:24:52</a></p>
+      </div>
+      <div class="column is-half clip">
+        <video controls muted playsinline preload="none" poster="./static/images/poster_clip_sangam_round1.jpg"><source src="./static/videos/clip_sangam_round1.mp4" type="video/mp4"></video>
+        <p><b>상암 1라운드</b> · 10대 레이스에서 4위권 경합 · <a href="https://www.youtube.com/watch?v=UlmeBVVIf6E&amp;t=14668s">중계 4:04:28</a></p>
+      </div>
+      <div class="column is-half clip">
+        <video controls muted playsinline preload="none" poster="./static/images/poster_clip_final_start.jpg"><source src="./static/videos/clip_final_start.mp4" type="video/mp4"></video>
+        <p><b>상암 파이널</b> · 5대 출발 · <a href="https://www.youtube.com/watch?v=UlmeBVVIf6E&amp;t=18726s">중계 5:12:06</a></p>
+      </div>
+      <div class="column is-half clip">
+        <video controls muted playsinline preload="none" poster="./static/images/poster_clip_yongin_start.jpg"><source src="./static/videos/clip_yongin_start.mp4" type="video/mp4"></video>
+        <p><b>용인 그랑프리</b> · 1대 1 스탠딩 스타트 · <a href="https://www.youtube.com/watch?v=UlmeBVVIf6E&amp;t=4072s">중계 1:07:52</a></p>
+      </div>
+    </div>
+    <div class="content">
+      <p>우리 팀이 올린 용인 주행 영상: <a href="https://www.youtube.com/watch?v=TwbUydiuSCU">영상 1</a> · <a href="https://www.youtube.com/watch?v=eNjgtapVLB4">영상 2</a></p>
+    </div>
+    <h3 class="title is-4" style="margin-top:2rem;">학습된 주행</h3>
+    <div class="stat-row">
+      <div class="stat"><b>223 → 148 km/h</b><span>코너 진입 감속 (트레일 브레이킹)</span></div>
+      <div class="stat"><b>183 · 151 · 132 km/h</b><span>직선 · 완만한 코너 · 급코너 속도</span></div>
+    </div>
+    <p class="has-text-grey is-size-7" style="margin-top:.6rem;">학습 중 텔레메트리 기준.</p>
+  </div>
+</section>
+
+<section class="section" id="lessons">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">배운 점</h2>
+    <div class="content lesson">
+      <h3>논문 재현은 숫자를 옮기는 일이 아니었다</h3>
+      <p>10 Hz 논문값을 30 Hz로 옮기려면 할인율, n-step, 조향 스케일을 모두 다시 계산해야 했다. 알고리즘을 바꾼 것이 아니라, 같은 알고리즘을 우리 제어 주기로 정확히 옮긴 것이 결정적이었다.</p>
+      <h3>보상은 올랐는데 실력은 떨어졌다</h3>
+      <p>상대차를 넣자 보상은 1,776에서 12,556으로 뛰었지만, 랩타임은 76.70초에서 88.47초로 늘고 완주 랩 수는 30.9에서 3.07로 무너졌다. 그 뒤로는 랩타임 · 완주율 · 종료 사유 · critic 가치를 함께 보는 다지표 평가로 모든 판단을 했다.</p>
+      <h3>승패를 가른 것은 인프라였다</h3>
+      <p>데이터를 끊임없이 만들어 내는 무인 학습 환경이 알고리즘만큼 중요했다. 실험 한 사이클이 24시간이라 시도 횟수가 구조적으로 제한되었다.</p>
+      <h3>남은 과제</h3>
+      <p>레이싱 라인은 아직 도로 폭의 34%만 쓴다. 위험 민감 강화학습(CVaR), 반응하는 가상 상대, 로켓 스타트는 설계만 하고 검증하지 못했다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="code">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">코드</h2>
+    <div class="content">
+      <p>대회에 제출한 코드를 공개한다. 정책 신경망, QR-SAC 에이전트와 손실 함수, 환경 · 관측 · 보상 코드, 학습 설정, 대회용 실시간 추론 스크립트가 들어 있다. 모델 가중치, 맵 데이터, 시뮬레이터 관리 도구, 분산 학습 실행기, 내부 서버 주소는 뺐기 때문에 그대로는 실행되지 않는다. 코드는 MIT 라이선스를 따른다.</p>
+      <pre class="tree">yongin/   용인 상태 기반 정책 · 환경 · 관측 · 보상 · 학습 설정
+sangam/   상암 비전 정책 · 리전토큰 인코더 · 실시간 추론
+docs/     이 페이지</pre>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>중계 영상과 순위표 화면의 출처는 산업방송 채널i 「<a href="https://www.youtube.com/watch?v=UlmeBVVIf6E">자율주행 경진대회 2026 제8회 국무총리배 A1 CHALLENGE</a>」다. 대회 주최는 산업통상부, 주관은 지능형자동차부품진흥원(KIAPI)이고, 시뮬레이터는 MORAI SIM이다.</p>
+          <p><span class="todo">사사 문구 자리 (협약서 문구로 교체)</span></p>
+          <p>이 페이지는 <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> 프로젝트 페이지 템플릿을 바탕으로 만들었고, 원본과 같이 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>를 따른다. 중계 영상과 화면은 이 라이선스에 포함되지 않는다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

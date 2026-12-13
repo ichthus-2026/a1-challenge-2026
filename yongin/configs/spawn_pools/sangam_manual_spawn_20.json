@@ -1,0 +1,30 @@
+{
+  "info": {
+    "track": "Sangam",
+    "source": "manual_start_and_pitin_points_20260508",
+    "coordinate_frame": "MGeo world",
+    "note": "Manual solo+ghost spawn pool. Training must sample only these points when spawn_sampler=manual_points."
+  },
+  "points": [
+    {"id": 0, "zone": "start", "name": "S1", "x": 1075.15, "y": -1639.45, "z": 3.2746, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 1, "zone": "start", "name": "S2", "x": 1067.25, "y": -1639.15, "z": 3.3687, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 2, "zone": "start", "name": "S3", "x": 1065.9, "y": -1651.5, "z": 3.2211, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 3, "zone": "start", "name": "S4", "x": 1058.1, "y": -1651.2, "z": 3.2211, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 4, "zone": "start", "name": "S5", "x": 1056.8, "y": -1663.45, "z": 3.185, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 5, "zone": "start", "name": "S6", "x": 1048.95, "y": -1663.2, "z": 3.2909, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 6, "zone": "start", "name": "S7", "x": 1047.65, "y": -1675.45, "z": 3.127, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 7, "zone": "start", "name": "S8", "x": 1039.85, "y": -1675.15, "z": 3.2371, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 8, "zone": "start", "name": "S9", "x": 1038.5, "y": -1687.5, "z": 3.0744, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 9, "zone": "start", "name": "S10", "x": 1030.7, "y": -1687.2, "z": 3.1641, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 10, "zone": "pitin", "name": "P1", "x": 1069.1, "y": -1613.89, "z": 3.36, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 11, "zone": "pitin", "name": "P2", "x": 1060.14, "y": -1625.52, "z": 3.31, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 12, "zone": "pitin", "name": "P3", "x": 1050.79, "y": -1637.72, "z": 3.25, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 13, "zone": "pitin", "name": "P4", "x": 1041.72, "y": -1649.79, "z": 3.2, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 14, "zone": "pitin", "name": "P5", "x": 1032.52, "y": -1661.61, "z": 3.14, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 15, "zone": "pitin", "name": "P6", "x": 1023.42, "y": -1673.66, "z": 3.08, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 16, "zone": "pitin", "name": "P7", "x": 1014.38, "y": -1685.55, "z": 3.03, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 17, "zone": "pitin", "name": "P8", "x": 1005.16, "y": -1697.6, "z": 2.96, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 18, "zone": "pitin", "name": "P9", "x": 996.04, "y": -1709.54, "z": 2.91, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0},
+    {"id": 19, "zone": "pitin", "name": "P10", "x": 986.93, "y": -1721.75, "z": 2.85, "roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": 53.0}
+  ]
+}

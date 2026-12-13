@@ -1,0 +1,20 @@
+# large model weights - upload separately, not to Git
+*.pt
+*.pth
+
+# runtime logs and generated caches
+*.log
+*.err
+__pycache__/
+*.pyc
+*/log/
+log/
+
+# local/runtime noise
+.DS_Store
+Thumbs.db
+
+# MORAI map data and simulator project files are not distributed here
+data/
+suites/
+.venv/

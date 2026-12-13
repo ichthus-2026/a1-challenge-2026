@@ -1,0 +1,32 @@
+{
+  "info": {
+    "track": "Yongin Circuit",
+    "source": "manual_start_points_20260517_no_pitin",
+    "coordinate_frame": "MGeo world",
+    "note": "Extra spawn anchors blended into uniform sampling for no-pit-in training."
+  },
+  "points": [
+    {
+      "id": 0,
+      "zone": "start",
+      "name": "start_p1",
+      "x": -432.2017,
+      "y": -76.3172,
+      "z": 154.5098,
+      "roll_deg": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 131.4228
+    },
+    {
+      "id": 1,
+      "zone": "start",
+      "name": "start_p2",
+      "x": -422.8878,
+      "y": -78.9629,
+      "z": 154.2212,
+      "roll_deg": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 129.5579
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="f2title f2desc">
+  <title id="f2title">Sangam vision-based E2E policy architecture (final submission)</title>
+  <desc id="f2desc">The front camera image goes through a frozen DINOv3 ViT-S/16. A region-token localizer turns per-patch opponent logits into a heatmap and pools an opponent token of 384 dimensions. Together with the CLS token this gives a 768-d visual feature, adapted to 512-d, while the 574-d ego state and track map are encoded to 128-d. The two are fused, passed through a GRU with 512 units and an MLP of 4 layers by 2048, and output a steering delta and a throttle/brake value. Opponent positions or speeds are never given as numbers.</desc>
+  <defs>
+    <marker id="f2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <clipPath id="f2cam"><rect x="40" y="132" width="230" height="140" rx="10"/></clipPath>
+    <style>
+      .f2 text{font-family:'Noto Sans','Noto Sans KR','Helvetica Neue',Arial,sans-serif}
+      .f2 .title{font-size:22px;font-weight:700;fill:#0F172A}
+      .f2 .sub{font-size:14px;fill:#64748B}
+      .f2 .lab{font-size:13px;font-weight:700;fill:#475569}
+      .f2 .bt{font-size:16px;font-weight:700;fill:#0F172A}
+      .f2 .bs{font-size:13px;fill:#334155}
+      .f2 .bm{font-size:14px;fill:#334155}
+      .f2 .mute{font-size:13px;fill:#64748B}
+      .f2 .ln{fill:none;stroke:#475569;stroke-width:2}
+    </style>
+  </defs>
+  <g class="f2">
+    <rect width="1200" height="720" fill="#FFFFFF"/>
+    <text class="title" x="40" y="46">Sangam · Vision-based E2E Policy (final submission)</text>
+    <text class="sub" x="40" y="72">Opponents are perceived through the camera only — no opponent positions or speeds are given as input</text>
+
+    <text class="lab" x="40" y="104">① PERCEPTION · visual features (fixed during RL)</text>
+
+    <g clip-path="url(#f2cam)">
+      <rect x="40" y="132" width="230" height="70" fill="#DBEAFE"/>
+      <rect x="40" y="202" width="230" height="70" fill="#CBD5E1"/>
+      <path d="M86,272 L146,202 L164,202 L224,272 Z" fill="#64748B"/>
+      <path d="M155,206 V214 M155,224 V236 M155,248 V266" stroke="#F8FAFC" stroke-width="2"/>
+      <path d="M40,236 L140,202 M270,236 L170,202" stroke="#475569" stroke-width="2.5"/>
+      <rect x="140" y="214" width="30" height="20" rx="5" fill="#1E293B"/>
+      <rect x="136" y="228" width="7" height="9" rx="2" fill="#0F172A"/>
+      <rect x="167" y="228" width="7" height="9" rx="2" fill="#0F172A"/>
+      <rect x="132" y="210" width="23" height="23.33" fill="#F97316" fill-opacity="0.35"/>
+      <rect x="155" y="210" width="23" height="23.33" fill="#F97316" fill-opacity="0.35"/>
+      <rect x="132" y="233.33" width="23" height="23.33" fill="#F97316" fill-opacity="0.55"/>
+      <rect x="155" y="233.33" width="23" height="23.33" fill="#F97316" fill-opacity="0.55"/>
+      <rect x="109" y="233.33" width="23" height="23.33" fill="#F97316" fill-opacity="0.18"/>
+      <rect x="178" y="233.33" width="23" height="23.33" fill="#F97316" fill-opacity="0.18"/>
+      <g stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1">
+        <path d="M63,132 V272 M86,132 V272 M109,132 V272 M132,132 V272 M155,132 V272 M178,132 V272 M201,132 V272 M224,132 V272 M247,132 V272"/>
+        <path d="M40,155.33 H270 M40,178.67 H270 M40,202 H270 M40,225.33 H270 M40,248.67 H270"/>
+      </g>
+    </g>
+    <rect x="40" y="132" width="230" height="140" rx="10" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="mute" x="155" y="294" text-anchor="middle">front camera · patch heatmap (illustration)</text>
+
+    <path class="ln" d="M270,202 H296" marker-end="url(#f2a)"/>
+
+    <rect x="300" y="152" width="160" height="104" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+    <text class="bt" x="380" y="196" text-anchor="middle">DINOv3</text>
+    <text class="bs" x="380" y="220" text-anchor="middle">ViT-S/16</text>
+    <rect x="350" y="230" width="60" height="20" rx="10" fill="#E2E8F0"/>
+    <text class="bs" x="380" y="245" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#475569">frozen</text>
+
+    <path class="ln" d="M460,204 H496" marker-end="url(#f2a)"/>
+
+    <rect x="500" y="130" width="360" height="152" rx="12" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.5"/>
+    <text class="bt" x="518" y="158">Region-token localizer</text>
+    <text class="bm" x="518" y="186">per-patch opponent logits → heatmap</text>
+    <text class="bm" x="518" y="210">top-k patch mean → opponent presence</text>
+    <text class="bm" x="518" y="234">heatmap-weighted pooling → opponent token 384</text>
+    <text class="mute" x="518" y="266">labels generated from geometry · 0 manual labels</text>
+
+    <path class="ln" d="M860,204 H896" marker-end="url(#f2a)"/>
+
+    <path class="ln" d="M380,152 V116 H1030 V148" marker-end="url(#f2a)"/>
+    <text class="mute" x="626" y="110">CLS token 384 (whole scene)</text>
+
+    <rect x="900" y="152" width="260" height="104" rx="10" fill="#EAF2FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="bt" x="1030" y="194" text-anchor="middle">Visual feature · 768</text>
+    <text class="bs" x="1030" y="220" text-anchor="middle">CLS 384 + opponent token 384</text>
+
+    <path class="ln" d="M1030,256 V318 H470 V388" marker-end="url(#f2a)"/>
+
+    <rect x="40" y="340" width="1120" height="296" rx="14" fill="#FAF5FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="lab" x="60" y="368" style="fill:#6D28D9">② POLICY (actor) · 16.3M trainable parameters · the only network used in the race</text>
+
+    <rect x="60" y="470" width="250" height="132" rx="10" fill="#EAF2FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="bt" x="76" y="498" style="font-size:15px">Ego state + track map · 574</text>
+    <text class="bs" x="76" y="523">vehicle 23 · track-relative 11</text>
+    <text class="bs" x="76" y="544">lookahead 540 (60 pts × 3 rails × 3D)</text>
+    <text class="bs" x="76" y="580" style="font-weight:700;fill:#0E7490">no opponent numbers</text>
+
+    <path class="ln" d="M310,536 H336" marker-end="url(#f2a)"/>
+
+    <rect x="340" y="392" width="160" height="72" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="420" y="422" text-anchor="middle">Visual adapter</text>
+    <text class="bs" x="420" y="446" text-anchor="middle">LayerNorm · 768 → 512</text>
+
+    <rect x="340" y="500" width="160" height="72" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="420" y="530" text-anchor="middle">Ego encoder</text>
+    <text class="bs" x="420" y="554" text-anchor="middle">574 → 128</text>
+
+    <path class="ln" d="M500,428 H518 V466 H536" marker-end="url(#f2a)"/>
+    <path class="ln" d="M500,536 H518 V498 H536" marker-end="url(#f2a)"/>
+
+    <rect x="540" y="438" width="120" height="88" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="600" y="475" text-anchor="middle">Fusion</text>
+    <text class="bs" x="600" y="499" text-anchor="middle">640 → 512</text>
+
+    <path class="ln" d="M660,482 H696" marker-end="url(#f2a)"/>
+    <rect x="700" y="438" width="120" height="88" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="760" y="475" text-anchor="middle">GRU 512</text>
+    <text class="bs" x="760" y="499" text-anchor="middle">temporal context</text>
+
+    <path class="ln" d="M820,482 H856" marker-end="url(#f2a)"/>
+    <rect x="860" y="438" width="140" height="88" rx="10" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="930" y="475" text-anchor="middle">MLP 4 × 2048</text>
+    <text class="bs" x="930" y="499" text-anchor="middle">tanh-Gaussian</text>
+
+    <path class="ln" d="M1000,482 H1014 V438 H1026" marker-end="url(#f2a)"/>
+    <path class="ln" d="M1014,482 V526 H1026" marker-end="url(#f2a)"/>
+    <rect x="1030" y="410" width="114" height="56" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+    <text class="bt" x="1087" y="434" text-anchor="middle">a0</text>
+    <text class="bs" x="1087" y="455" text-anchor="middle">steering delta</text>
+    <rect x="1030" y="498" width="114" height="56" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+    <text class="bt" x="1087" y="522" text-anchor="middle">a1</text>
+    <text class="bs" x="1087" y="543" text-anchor="middle">throttle / brake</text>
+
+    <text class="mute" x="540" y="590">Same action space as the Yongin policy (steering delta × 0.04, one throttle/brake axis)</text>
+
+    <text class="mute" x="40" y="672">※ Deployment: the policy runs at 20 Hz; steering is linearly interpolated and sent to the simulator at 60 Hz.</text>
+    <text class="mute" x="40" y="694">※ In training, the critic sees the full privileged state, including opponent positions and speeds. The race runs the actor only.</text>
+  </g>
+</svg>

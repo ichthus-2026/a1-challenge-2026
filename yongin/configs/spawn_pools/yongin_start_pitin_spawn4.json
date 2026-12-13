@@ -1,0 +1,54 @@
+{
+  "info": {
+    "track": "Yongin Circuit",
+    "source": "manual_start_and_pitin_points_20260510",
+    "coordinate_frame": "MGeo world",
+    "note": "Extra spawn anchors blended into uniform sampling: two start points and two pit-in points."
+  },
+  "points": [
+    {
+      "id": 0,
+      "zone": "start",
+      "name": "start_p1",
+      "x": -432.2017,
+      "y": -76.3172,
+      "z": 154.5098,
+      "roll_deg": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 131.4228
+    },
+    {
+      "id": 1,
+      "zone": "start",
+      "name": "start_p2",
+      "x": -422.8878,
+      "y": -78.9629,
+      "z": 154.2212,
+      "roll_deg": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 129.5579
+    },
+    {
+      "id": 2,
+      "zone": "pitin",
+      "name": "pitin_p1",
+      "x": -382.6097,
+      "y": -115.8827,
+      "z": 152.9632,
+      "roll_deg": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 129.4958
+    },
+    {
+      "id": 3,
+      "zone": "pitin",
+      "name": "pitin_p2",
+      "x": -374.5529,
+      "y": -125.1891,
+      "z": 152.7509,
+      "roll_deg": 0.0,
+      "pitch_deg": 0.0,
+      "yaw_deg": 129.9572
+    }
+  ]
+}

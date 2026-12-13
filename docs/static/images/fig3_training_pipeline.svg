@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" role="img" aria-labelledby="f3title f3desc">
+  <title id="f3title">Training pipeline</title>
+  <desc id="f3desc">Yongin: pure reinforcement learning with QR-SAC on parallel simulators, with virtual opponents for 1-vs-1 racing. Sangam: a privileged state policy drives to collect camera and state logs, a region-token encoder and residual imitation learning initialize the vision policy, and asymmetric reinforcement learning finishes it, with the actor seeing only the camera and ego state and the critic seeing the full privileged state. Neither track uses a speed or lap-time reward.</desc>
+  <defs>
+    <marker id="f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .f3 text{font-family:'Noto Sans','Noto Sans KR','Helvetica Neue',Arial,sans-serif}
+      .f3 .title{font-size:22px;font-weight:700;fill:#0F172A}
+      .f3 .sub{font-size:14px;fill:#64748B}
+      .f3 .bt{font-size:16px;font-weight:700;fill:#0F172A}
+      .f3 .bm{font-size:14px;fill:#334155}
+      .f3 .bs{font-size:13px;fill:#334155}
+      .f3 .mute{font-size:13px;fill:#64748B}
+      .f3 .tag{font-size:18px;font-weight:700;fill:#0F172A}
+      .f3 .ln{fill:none;stroke:#475569;stroke-width:2}
+    </style>
+  </defs>
+  <g class="f3">
+    <rect width="1200" height="650" fill="#FFFFFF"/>
+    <text class="title" x="40" y="46">Training Pipeline</text>
+    <text class="sub" x="40" y="72">QR-SAC reinforcement learning on both tracks · the Sangam vision policy is first initialized by imitation</text>
+
+    <!-- Yongin -->
+    <rect x="40" y="112" width="150" height="76" rx="12" fill="#F1F5F9"/>
+    <text class="tag" x="115" y="146" text-anchor="middle">Yongin</text>
+    <text class="mute" x="115" y="170" text-anchor="middle">state · 1 vs 1</text>
+    <rect x="220" y="104" width="640" height="92" rx="12" fill="#FAF5FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="240" y="134">Online RL · QR-SAC (no imitation)</text>
+    <text class="bm" x="240" y="160">virtual opponents (ghosts) teach 1-vs-1 passing and defending</text>
+    <text class="bs" x="240" y="182">actor: inputs a real car can provide · critic: + simulator wheel sensors</text>
+    <path class="ln" d="M860,150 H896" marker-end="url(#f3a)"/>
+    <rect x="900" y="112" width="260" height="76" rx="12" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+    <text class="bt" x="1030" y="144" text-anchor="middle">Submission · state policy</text>
+    <text class="bs" x="1030" y="168" text-anchor="middle">GRU + MLP · Figure 1</text>
+
+    <!-- Sangam -->
+    <rect x="40" y="292" width="150" height="76" rx="12" fill="#F1F5F9"/>
+    <text class="tag" x="115" y="326" text-anchor="middle">Sangam</text>
+    <text class="mute" x="115" y="350" text-anchor="middle">vision · multi-car</text>
+
+    <rect x="220" y="236" width="230" height="188" rx="12" fill="#EAF2FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text class="bt" x="238" y="266">A · Teacher data</text>
+    <text class="bm" x="238" y="296">privileged state policy</text>
+    <text class="bs" x="238" y="318">sees true opponent positions</text>
+    <text class="bm" x="238" y="356">camera + state logs</text>
+    <text class="bt" x="238" y="384" style="fill:#1D4ED8">≈ 3M frames</text>
+
+    <path class="ln" d="M450,330 H476" marker-end="url(#f3a)"/>
+
+    <rect x="480" y="236" width="320" height="188" rx="12" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.5"/>
+    <text class="bt" x="498" y="266">B · Offline imitation (BC)</text>
+    <text class="bm" x="498" y="296">① region-token encoder pretraining</text>
+    <text class="bs" x="518" y="316">auto-labels from geometry · 0 manual</text>
+    <text class="bm" x="498" y="346">② residual BC</text>
+    <text class="bs" x="518" y="366">target = teacher − no-opponent action</text>
+    <text class="bm" x="498" y="396">③ temporal residual BC</text>
+    <text class="bs" x="518" y="414">9-step Transformer · horizons 0/1/2/4/8</text>
+
+    <path class="ln" d="M800,330 H826" marker-end="url(#f3a)"/>
+
+    <rect x="830" y="236" width="330" height="188" rx="12" fill="#FAF5FF" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text class="bt" x="848" y="266">C · Online asymmetric RL</text>
+    <text class="bm" x="848" y="296">actor: camera + ego state only</text>
+    <text class="bm" x="848" y="322">critic: full privileged state</text>
+    <text class="bs" x="868" y="342">warm-started from the teacher critic</text>
+    <text class="bm" x="848" y="372">32 instances, 0–3 opponents mixed</text>
+    <text class="bs" x="848" y="404">starts as frozen solo + gated residual</text>
+
+    <path class="ln" d="M995,424 V450" marker-end="url(#f3a)"/>
+    <text class="mute" x="1007" y="442">switched once stable</text>
+    <rect x="830" y="454" width="330" height="70" rx="12" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+    <text class="bt" x="995" y="483" text-anchor="middle">Submission · direct recurrent actor</text>
+    <text class="bs" x="995" y="506" text-anchor="middle">region tokens + GRU, no residual · Figure 2</text>
+
+    <!-- shared -->
+    <rect x="40" y="552" width="1120" height="78" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text class="bt" x="60" y="582">Shared reward</text>
+    <text class="bs" x="60" y="606">progress + passing bonus − off-track, tire slip, collision, steering jitter</text>
+    <text class="bs" x="60" y="624" style="font-weight:700;fill:#B45309">no speed reward · no lap-time reward</text>
+    <path d="M610,566 V616" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text class="bt" x="630" y="582">30 Hz recalibration</text>
+    <text class="bs" x="630" y="606">γ 0.9965 · n-step 21</text>
+    <text class="bs" x="630" y="624">steering scale 0.04</text>
+    <path d="M840,566 V616" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text class="bt" x="860" y="582">Infrastructure</text>
+    <text class="bs" x="860" y="606">up to 84 parallel simulators</text>
+    <text class="bs" x="860" y="624">24/7 unattended · auto-recovery</text>
+  </g>
+</svg>
