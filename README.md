@@ -1,4 +1,4 @@
-# ICHTHUS · 2026 A1 Challenge
+# From State to Vision: End-to-End Reinforcement Learning for Autonomous Racing
 
 End-to-end racing policies trained with reinforcement learning, submitted by team ICHTHUS
 (Soongsil University) to the finals of the **2026 A1 Challenge**, held as part of the
