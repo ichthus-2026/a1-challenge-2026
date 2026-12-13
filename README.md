@@ -5,6 +5,7 @@ End-to-end racing policies trained with reinforcement learning, submitted by tea
 8th Prime Minister's Cup Autonomous Driving Competition on MORAI SIM.
 
 **[Project page](https://ichthus-2026.github.io/a1-challenge-2026/)** ·
+[Competition website](https://autonomouscar.or.kr/) ·
 [Competition broadcast](https://www.youtube.com/watch?v=UlmeBVVIf6E)
 
 | Result | |
