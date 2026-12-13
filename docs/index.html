@@ -129,17 +129,16 @@
         <h2 class="title is-3">요약</h2>
         <div class="content has-text-justified">
           <p>
-            2026 A1 Challenge는 MORAI 시뮬레이터에서 열린 End-to-End(E2E) 자율주행 레이싱 대회다.
-            센서 입력부터 제어 출력까지가 하나의 신경망으로 이어져야 하고, 주최 측이 제출 코드를 미리 검증한다.
+            2026 A1 Challenge: MORAI 시뮬레이터 기반 End-to-End(E2E) 자율주행 레이싱 대회.
+            센서 입력부터 제어 출력까지 하나의 신경망으로 구성해야 하며, 제출 코드는 주최 측이 사전 검증.
           </p>
           <p>
-            우리는 GT Sophy의 분포형 강화학습(QR-SAC)을 우리 제어 주기(30 Hz)에 맞게 다시 보정해
-            용인 트랙의 상태 기반 정책을 학습했다. 상암 트랙에서는 상대차를 카메라로만 인지하는 비전 정책을
-            모방학습과 비대칭 강화학습으로 만들었다. 보상에는 속도나 랩타임 항이 없다.
-            진행 거리와 안전 신호만으로 레이싱 주행을 익혔다.
+            GT Sophy의 분포형 강화학습(QR-SAC)을 30 Hz 제어 주기에 맞게 재보정해 용인 트랙의 상태 기반 정책 학습.
+            상암 트랙은 상대차를 카메라로만 인지하는 비전 정책을 모방학습과 비대칭 강화학습으로 학습.
+            보상에 속도 · 랩타임 항 없이 진행 거리 · 추월 보너스 · 안전 패널티만으로 레이싱 주행 습득.
           </p>
           <p>
-            본선 10팀 중 최종 4위, 상암 파이널 2위를 기록했다.
+            본선 10팀 중 최종 4위, 상암 파이널 2위.
           </p>
         </div>
       </div>
@@ -158,11 +157,11 @@
       <table class="table kv is-fullwidth">
         <tbody>
           <tr><th>시뮬레이터</th><td><a href="https://www.morai.ai/">MORAI SIM</a>. 실제 서킷과 도심 도로를 옮긴 가상 환경</td></tr>
-          <tr><th>E2E 규정</th><td>센서 입력부터 제어 출력까지 하나의 연산 그래프여야 한다. 소스코드를 미리 제출해 검증받는다</td></tr>
-          <tr><th>전략 모델</th><td>같은 E2E 구조 안에서 최대 3개. 피트에서 모델은 바꿀 수 있지만 코드는 고칠 수 없다</td></tr>
+          <tr><th>E2E 규정</th><td>센서 입력부터 제어 출력까지 하나의 연산 그래프. 소스코드를 미리 제출해 검증</td></tr>
+          <tr><th>전략 모델</th><td>같은 E2E 구조 안에서 최대 3개. 피트에서 모델 교체 가능, 코드 수정 불가</td></tr>
           <tr><th>1차 · 용인</th><td>1대 1 레이스. 10분 안에 6랩, 스탠딩 스타트</td></tr>
           <tr><th>2차 · 상암</th><td>1라운드는 10대가 동시에 8랩. 상위 5팀이 파이널에 진출</td></tr>
-          <tr><th>순위</th><td>경기 순위별 점수(25 · 18 · 15 …)를 합산하고, 최고 랩에 1점을 더한다</td></tr>
+          <tr><th>순위</th><td>경기 순위별 점수(25 · 18 · 15 …) 합산, 최고 랩 1점 추가</td></tr>
         </tbody>
       </table>
     </div>
@@ -171,17 +170,15 @@
 
 <section class="section" id="method">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Model Architecture</h2>
+    <h2 class="title is-3 has-text-centered">모델 구조</h2>
     <div class="content has-text-justified">
       <p>
-        Both policies are a single neural network from observation to control: no path planner,
-        no rule-based controller and no output filter. Each policy outputs two continuous actions,
-        a steering delta and a combined throttle/brake value. Because the policy changes the steering
-        instead of setting an angle, sudden steering is ruled out by the action space itself.
+        두 트랙 모두 관측에서 제어까지 하나의 신경망. 경로 계획 · 규칙 기반 제어기 · 출력 필터 없음.
+        출력은 조향 변화량과 가감속 두 연속값. 조향을 각도가 아닌 변화량으로 출력해 행동 공간 수준에서 급조향 차단.
       </p>
     </div>
     <figure class="fig">
-      <a href="./static/images/png/fig1_yongin_state_policy.png" title="Open full size"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" role="img" aria-labelledby="f1title f1desc">
+      <a href="./static/images/png/fig1_yongin_state_policy.png" title="크게 보기"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" role="img" aria-labelledby="f1title f1desc">
   <title id="f1title">Yongin Grand Prix state-based E2E policy architecture</title>
   <desc id="f1desc">A 943-d observation made of vehicle state (23), track-relative features (11), a 5-rail lookahead (900) and an opponent slot (9) is encoded by an ego encoder and an opponent encoder into 1024-d each and concatenated. A GRU with 256 units adds history context, and an MLP of 4 layers by 2048 outputs a steering delta and a throttle/brake value. Eight simulator-only wheel-sensor dimensions go only to the training critic.</desc>
   <defs>
@@ -310,10 +307,10 @@
     <text class="mute" x="40" y="674">※ Signals only a simulator can provide go to the critic alone. The race runs the actor only.</text>
   </g>
 </svg></a>
-      <figcaption><span class="tap-hint">Tap a figure to enlarge it. </span><b>Figure 1.</b> Yongin state-based policy. It drives from the vehicle state and a lookahead computed from a built-in track map. Signals a real car cannot provide, such as the simulator's wheel sensors, go only to the critic used in training.</figcaption>
+      <figcaption><span class="tap-hint">그림을 누르면 확대. </span><b>그림 1.</b> 용인 상태 기반 정책. 입력은 차량 상태와 내장 지도에서 계산한 lookahead. 시뮬레이터 휠 센서처럼 실차에서 얻을 수 없는 값은 학습용 critic에만 입력.</figcaption>
     </figure>
     <figure class="fig">
-      <a href="./static/images/png/fig2_sangam_vision_policy.png" title="Open full size"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="f2title f2desc">
+      <a href="./static/images/png/fig2_sangam_vision_policy.png" title="크게 보기"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="f2title f2desc">
   <title id="f2title">Sangam vision-based E2E policy architecture (final submission)</title>
   <desc id="f2desc">The front camera image goes through a frozen DINOv3 ViT-S/16. A region-token localizer turns per-patch opponent logits into a heatmap and pools an opponent token of 384 dimensions. Together with the CLS token this gives a 768-d visual feature, adapted to 512-d, while the 574-d ego state and track map are encoded to 128-d. The two are fused, passed through a GRU with 512 units and an MLP of 4 layers by 2048, and output a steering delta and a throttle/brake value. Opponent positions or speeds are never given as numbers.</desc>
   <defs>
@@ -440,16 +437,16 @@
     <text class="mute" x="40" y="694">※ In training, the critic sees the full privileged state, including opponent positions and speeds. The race runs the actor only.</text>
   </g>
 </svg></a>
-      <figcaption><span class="tap-hint">Tap a figure to enlarge it. </span><b>Figure 2.</b> Sangam vision policy (final submission). On a frozen DINOv3 backbone, a region-token localizer finds the opponent as a patch heatmap and pools it into an opponent token, which is combined with the ego state; a GRU then adds temporal context. Opponent positions and speeds are never given as input.</figcaption>
+      <figcaption><span class="tap-hint">그림을 누르면 확대. </span><b>그림 2.</b> 상암 비전 정책 (최종 제출). 동결한 DINOv3 위에서 리전토큰 로컬라이저가 상대차를 패치 히트맵으로 찾아 상대차 토큰 생성. 자차 상태와 합친 뒤 GRU로 시간 맥락 반영. 상대차 좌표 · 속도는 입력에 없음.</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="section" id="training">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Training</h2>
+    <h2 class="title is-3 has-text-centered">학습 방법</h2>
     <figure class="fig">
-      <a href="./static/images/png/fig3_training_pipeline.png" title="Open full size"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="f3title f3desc">
+      <a href="./static/images/png/fig3_training_pipeline.png" title="크게 보기"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="f3title f3desc">
   <title id="f3title">Training pipeline</title>
   <desc id="f3desc">Yongin: pure reinforcement learning with QR-SAC on parallel simulators, with virtual opponents for 1-vs-1 racing. Sangam: a privileged state policy drives to collect camera and state logs, a region-token encoder and residual imitation learning initialize the vision policy, and asymmetric reinforcement learning finishes it, with the actor seeing only the camera and ego state and the critic seeing the full privileged state. Neither track uses a speed or lap-time reward.</desc>
   <defs>
@@ -538,14 +535,14 @@
     <text class="bs" x="860" y="624">24/7 unattended · auto-recovery</text>
   </g>
 </svg></a>
-      <figcaption><span class="tap-hint">Tap a figure to enlarge it. </span><b>Figure 3.</b> Training pipeline.</figcaption>
+      <figcaption><span class="tap-hint">그림을 누르면 확대. </span><b>그림 3.</b> 학습 파이프라인.</figcaption>
     </figure>
     <div class="content">
       <ul>
-        <li><b>30 Hz time-scale recalibration.</b> Moving GT Sophy's 10 Hz settings to our 30 Hz control loop, we recomputed the discount factor (0.99 → 0.9965), the n-step return (7 → 21) and the steering scale (0.12 → 0.04), restoring a 9.6 s effective horizon. This recalibration gave the largest single gain.</li>
-        <li><b>Asymmetric actor-critic.</b> Signals a real car cannot provide (wheel sensors, true opponent positions) go only to the critic. The actor, the only network used in the race, sees deployable inputs alone.</li>
-        <li><b>No speed or lap-time reward.</b> The reward has course progress, a passing/defending bonus, and penalties for leaving the track, tire slip and collisions. Racing skills such as late apexes and trail braking came from this reward alone.</li>
-        <li><b>Infrastructure.</b> Four to six Windows simulator servers ran up to 84 environments around the clock. A simulator memory leak was handled by periodically restarting only the simulators while the learner, replay buffer and optimizer state stayed alive.</li>
+        <li><b>30 Hz 시간축 재보정.</b> GT Sophy의 10 Hz 설정을 30 Hz로 옮기며 할인율(0.99 → 0.9965), n-step(7 → 21), 조향 스케일(0.12 → 0.04) 재계산. 유효 지평선 9.6초로 복원. 단일 변경 중 성능 기여 최대.</li>
+        <li><b>비대칭 actor-critic.</b> 실차에서 얻을 수 없는 값(휠 센서, 상대차 정답 위치)은 critic에만 입력. 대회에서 쓰는 actor는 실제로 얻을 수 있는 입력만 사용.</li>
+        <li><b>속도 · 랩타임 보상 없음.</b> 보상은 진행 거리, 추월 · 방어 보너스, 코스이탈 · 타이어 슬립 · 충돌 · 조향 흔들림 패널티로 구성. 늦은 에이펙스, 트레일 브레이킹 같은 레이싱 기술도 이 보상만으로 습득.</li>
+        <li><b>학습 인프라.</b> Windows 시뮬레이터 서버 4~6대에서 최대 84개 환경을 24시간 무인 운영. 시뮬레이터 메모리 누수는 학습 상태를 유지한 채 시뮬레이터만 주기적으로 재기동해 해결.</li>
       </ul>
     </div>
   </div>
@@ -558,8 +555,8 @@
       <table class="table kv is-fullwidth">
         <tbody>
           <tr><th>최종 순위</th><td><b>본선 10팀 중 4위</b></td></tr>
-          <tr><th>상암 1라운드</th><td>10대 동시 출발. 1랩 7위에서 2랩 4위로 올라섰고, 상위 5팀 파이널에 진출했다</td></tr>
-          <tr><th>상암 파이널</th><td>3번 그리드에서 출발해 <b>2위로 피니시</b></td></tr>
+          <tr><th>상암 1라운드</th><td>10대 동시 출발. 1랩 7위 → 2랩 4위, 상위 5팀 파이널 진출</td></tr>
+          <tr><th>상암 파이널</th><td>3번 그리드 출발, <b>2위 피니시</b></td></tr>
         </tbody>
       </table>
     </div>
@@ -602,7 +599,7 @@
     <div class="columns is-centered">
       <div class="column is-8">
         <div class="content">
-          <p>중계 영상과 순위표 화면의 출처는 산업방송 채널i 「<a href="https://www.youtube.com/watch?v=UlmeBVVIf6E">자율주행 경진대회 2026 제8회 국무총리배 A1 CHALLENGE</a>」다. 대회 주최는 산업통상부, 주관은 <a href="https://www.kiapi.or.kr/">지능형자동차부품진흥원(KIAPI)</a>이고, 시뮬레이터는 <a href="https://www.morai.ai/">MORAI SIM</a>이다.</p>
+          <p>중계 영상 · 순위표 화면 출처: 산업방송 채널i 「<a href="https://www.youtube.com/watch?v=UlmeBVVIf6E">자율주행 경진대회 2026 제8회 국무총리배 A1 CHALLENGE</a>」. 주최 산업통상부, 주관 <a href="https://www.kiapi.or.kr/">지능형자동차부품진흥원(KIAPI)</a>, 시뮬레이터 <a href="https://www.morai.ai/">MORAI SIM</a>.</p>
           <p>This page is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page template and, like the original, is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>. The broadcast footage and screenshots are not covered by this license.</p>
         </div>
       </div>
